@@ -1,79 +1,88 @@
-# Stable FPS Finder v0.2.0 Preview 6
+# Stable FPS Finder v0.2.0
 
-**by @MHYGAMER1**
+**By @MHYGAMER1**
 
-أداة مجانية ومفتوحة المصدر تساعدك تختار حد الفريمات الأنسب من تسجيلات لعبك. تقارن بين سرعة الإطارات وثبات زمنها، وتعرض النتائج والرسم البياني وتصدّر تقرير HTML. الواجهة بالعربية والإنجليزية. اضغط **English** أعلى الصفحة للتبديل، أو **العربية** للرجوع. تبقى التسجيلات أثناء تبديل اللغة، ويُحفظ التقرير باللغة المعروضة وقت التصدير.
+Compare FPS caps with your own gameplay recordings. Stable FPS Finder measures frame-time consistency, 1% Low FPS, and detected stutter events, then recommends a cap from your tests. The recommended cap is the limit to set. The measured average is what the game actually achieved.
 
-## التسجيل المباشر في ويندوز 11 بإصدار 22H2 أو أحدث
+## Download and run on Windows
 
-شغّل اللعبة وافتح **Start Capture Preview.exe** من المجلد المستخرج. اختر اللعبة من القائمة وأدخل حد الفريمات المضبوط، ثم ابدأ التسجيل وانتقل للعبة خلال خمس ثوانٍ. إذا تطلب التسجيل موافقة ويندوز، استخدم زر إعادة المحاولة. بعد الموافقة يكون عندك عشر ثوانٍ. مدة التسجيل 30 ثانية.
+1. Download **[Stable-FPS-Finder-v0.2.0.zip](https://github.com/MHYGAMER1/stable-fps-finder/releases/tag/v0.2.0)** from the release's Assets and extract it.
+2. Run **Start Capture Preview.exe**. It opens the interface in your browser. Keep its console window open while you use live capture.
+3. The interface opens in Arabic. Select **English** at the top to switch languages. HTML reports use the selected language.
 
-مكوّن القياس مضمن في الحزمة ويقرأ توقيت أحداث DXGI من ويندوز مباشرة. تظل الواجهة في المتصفح بصلاحيات عادية. يعكس القياس توقيت تقديم الإطارات من اللعبة. يتوفر استيراد CSV عند فتح index.html.
+## Record and compare
 
-## التشغيل على ويندوز
+1. Start a game. Select it from **Open game**, or select **Refresh list** if it is missing. You can also enter its executable name manually.
+2. Set a cap in the game or your usual limiter, then enter the same cap in Stable FPS Finder. Select **Start recording** and return to the game within five seconds.
+3. If Windows denies access, select **Retry with administrator approval**. After approving the bundled capture helper, return to the game within ten seconds. The browser and main launcher run at normal privilege.
+4. Play a repeatable scene for 30 seconds. The capture appears in the comparison automatically. Repeat at a different cap using the same scene and settings, then select **Save HTML report**.
 
-1. فك ضغط الحزمة باستخدام **Extract All / استخراج الكل**.
-2. افتح المجلد المستخرج واضغط مرتين على **index.html**. تفتح الأداة في متصفحك، وتقدر تختار Microsoft Edge إذا ظهرت نافذة لاختيار التطبيق.
-3. اضغط **تحميل تجربة افتراضية**. بتظهر ثلاث تجارب عند 40 و60 و90 FPS. النتيجة المتوقعة **60 FPS**. اختر تسجيل 90 FPS وشوف الإطارات الطويلة بالنقاط البرتقالية.
-4. اضغط **حفظ تقرير HTML** وافتح التقرير من مجلد التنزيلات. يتضمن توصية المقارنة، جداول القياسات، ورسمًا لكل تسجيل.
-5. لتجربة الاستيراد نفسه، افتح الأداة من جديد واضغط **استيراد ملفات CSV**، واختر ملفات **samples** الثلاثة، ثم أدخل حدودها 40 و60 و90 حسب اسم الملف.
+Live capture requires **Windows 11 22H2 or later, x64**, and records DXGI presentation timing from Windows. The test measures when the game presents frames. Displayed FPS and generated-frame timing can differ. We verified the capture-to-recommendation workflow with Phantom Blade Zero.
 
-الأداة تعمل محليًا وبدون إنترنت أو خادم أو تثبيت. ما تطلب صلاحيات مسؤول، ولا تعدّل ويندوز أو التعريفات أو الألعاب أو الترددات. ما فيها تتبع أو جمع بيانات شخصية أو خدمة خلفية. تحفظ التقرير عند طلبك فقط. التقرير يتضمن أسماء الملفات التي اخترتها.
+The capture helper is included in the ZIP. FrameView, PresentMon, and Node.js are unnecessary for running the app. The launcher opens a loopback-only interface. Measurements stay on your PC. Close the launcher when you finish. The tool does not change game settings, drivers, or clocks.
 
-## إعداد تسجيلات لعبك
+## Import CSV or try a demo
 
-1. اختر لعبة ومشهدًا تقدر تعيده، وثبّت الدقة وإعدادات الرسوم وطريقة تحديد الفريمات. خلّ اللعبة تجهز قبل بداية القياس.
-2. جرّب ثلاثة حدود قريبة من أداء جهازك، مثل 40 و60 و90 FPS إذا كانت مناسبة للعبة. اضبط الحد بنفسك من اللعبة أو من محدد الفريمات الذي تستخدمه.
-3. سجّل نفس المشهد لنفس المدة تقريبًا لكل حد، ويفضل 30 إلى 60 ثانية. صدّر ملف CSV منفصل لكل تسجيل بنفس المصدر. مع **FrameView**، استورد ملف **_Log.csv** الخاص بكل تسجيل. تقدر أيضًا تستخدم أي برنامج يصدّر زمن كل إطار بالمللي ثانية بصيغة CSV متوافقة.
-4. افتح الأداة، استورد الملفات، واكتب الحد الذي استخدمته فعلًا لكل تسجيل. تقدر تضيف تسجيلات مكررة لنفس الحد قبل المقارنة.
-5. افحص التوصية والرسم، ثم طبّق الحد بنفسك وجرّبه في اللعب. التوصية تعتمد على جودة التسجيلات المشمولة في المقارنة.
+Open **index.html** directly in your browser to use CSV import and the demo. Sample captures at 40, 60, and 90 FPS produce an expected recommendation of 60 FPS. You can also import the three **samples/** files manually and enter the cap shown in each filename.
 
-## صيغة CSV
+## Build the Windows launcher from source
 
-كل صف يمثل إطارًا واحدًا بترتيبه الزمني. استخدم خانة زمن الإطار بالمللي ثانية. صيغة مختصرة:
+From PowerShell in the repository root, use the .NET Framework compiler included on supported Windows systems.
 
+~~~powershell
+$csc = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+& $csc /nologo /target:winexe /optimize+ /platform:x64 '/out:native/Stable FPS Capture Helper.exe' native/DxgiProbe.cs
+& $csc /nologo /target:exe /main:Preview /optimize+ /platform:x64 /reference:System.Web.Extensions.dll '/out:Start Capture Preview.exe' native/Preview.cs native/CaptureBroker.cs native/DxgiProbe.cs
 ~~~
+
+## CSV format
+
+Each row represents one frame, in chronological order. Frame times must be in milliseconds.
+
+~~~csv
 FPS,Frame Time (ms)
 60.000,16.667
 58.241,17.170
 61.350,16.300
 ~~~
 
-- يدعم الاستيراد الفاصلة والفاصلة المنقوطة وعلامة التبويب، وملفات UTF-8 أو UTF-16 بعلامة BOM.
-- يُقبل عمود **FPS** على أنه قراءة إضافية، وتُحسب مؤشرات FPS من أزمنة الإطارات لضمان اتساق المقارنة.
-- يُقبل أيضًا عمود **MsBetweenPresents** من ملف يضم عملية وسلسلة عرض واحدة. عند وجود أول صف بزمن صفر لهذا العمود، يبدأ التحليل من الإطار التالي إذا كانت قراءة FPS غائبة أو صفرًا.
-- مدة التسجيل هي مجموع أزمنة الإطارات. يحتاج كل تسجيل إلى 15 ثانية و300 إطار على الأقل للدخول في المقارنة. أقصى حجم ملف 16 MiB وأقصى عدد 24 تسجيلًا في الجلسة.
+- The importer accepts comma-, semicolon-, and tab-delimited files encoded as UTF-8 or as UTF-16 with a byte-order mark.
+- The **FPS** column is optional. The tool computes FPS metrics from frame times.
+- The importer accepts **MsBetweenPresents** for a single process and swap chain. A leading zero in this column is skipped if FPS is absent or zero.
+- Capture duration is the sum of frame times. Each run needs at least **15 seconds and 300 frames** to enter the comparison.
+- The tool accepts up to 24 captures per session, with a 16 MiB limit per file.
 
-## منهجية المقارنة
+## How caps are compared
 
-| المقياس | طريقة الحساب |
+| Metric | Calculation |
 | --- | --- |
-| متوسط FPS | عدد الإطارات مقسوم على مدة التسجيل بالثواني |
-| 1% Low | 1000 مقسومة على متوسط زمن أبطأ 1% من الإطارات، مع تقريب عدد الإطارات لأعلى |
-| P99 | زمن الإطار عند المئين 99 بطريقة أقرب رتبة |
-| التشتت | الانحراف المعياري السكاني لزمن الإطار بالمللي ثانية |
-| التقطيع | إطار وصل إلى 1.5× وسيط آخر 30 إطارًا وتجاوزه بـ6 ms على الأقل. يُستخدم وسيط التسجيل عند توفر أقل من 6 إطارات سابقة، وتحسب الإطارات الطويلة المتجاورة حدثًا واحدًا |
+| Average FPS | Frame count divided by capture duration in seconds |
+| 1% Low | 1,000 divided by the mean frame time of the slowest 1% of frames. The frame count is rounded up. |
+| P99 | The 99th-percentile frame time, calculated using the nearest-rank method |
+| Frame-time spread | Population standard deviation of frame times in milliseconds |
+| Stutter events | A frame is flagged when its time is at least 1.5× the median of the previous 30 frames and at least 6 ms above that median. With fewer than six previous frames, the tool uses the full capture median. Consecutive flagged frames count as one event. |
 
-لكل حد، نأخذ وسيط نتائج تسجيلاته لكل مقياس. نبدأ بأقل معدل أحداث في الدقيقة ونقبل فرقًا يصل إلى حدثين في الدقيقة. بعدها نبحث عن أقل نسبة P99 إلى الوسيط ونقبل فرقًا يصل إلى 0.10. ثم نقارن نسبة 1% Low إلى متوسط FPS ونقبل فرقًا يصل إلى 5 نقاط مئوية من الأفضل. من الخيارات المتبقية نختار أعلى متوسط FPS مقاس، ثم أعلى 1% Low عند التعادل.
+For each FPS cap, the tool takes the median of each metric across its eligible runs. It then keeps caps within two events per minute of the lowest detected stutter rate, within 0.10 of the best P99-to-median frame-time ratio among the remaining caps, and within five percentage points of the best 1% Low-to-average FPS ratio among the remaining caps. The highest measured average FPS wins, with 1% Low as the first tie-breaker.
 
-العتبات تجريبية للإصدار الأول، وقياس القفزات يعتمد على انتظام زمن الإطار. جودة المقارنة تعتمد على تطابق المشهد والإعدادات بين التسجيلات.
+These thresholds are experimental. Use matching scenes and settings across captures so the comparison reflects the FPS caps you tested.
 
-## ملفات المشروع والاختبارات
+## Project files and tests
 
-- **index.html** واجهة الأداة.
-- **src/analysis.js** استيراد CSV وحساب المؤشرات والمقارنة.
-- **src/app.js** واجهة المقارنة والرسم وتصدير التقرير.
-- **src/i18n.js** ترجمة الواجهة والتقرير.
-- **src/demo.js** توليد السيناريوهات الافتراضية.
-- **samples/** ملفات السيناريوهات الافتراضية الجاهزة للاستيراد.
-- **tests/analysis.test.js** اختبارات التحليل والمقارنة.
+- **index.html** holds the browser interface.
+- **src/analysis.js** handles CSV parsing, metrics, and cap comparison.
+- **src/app.js** controls the interface, charts, and report export.
+- **src/i18n.js** contains the interface and report translations.
+- **src/demo.js** generates sample captures.
+- **samples/** contains sample CSVs for manual import.
+- **tests/analysis.test.js** contains the automated analysis tests.
 
-الاختبارات تحتاج Node.js 20 أو أحدث. من مجلد المشروع:
+Run the tests from the project folder with Node.js 20 or later.
 
 ~~~powershell
 node --test tests/analysis.test.js
 ~~~
 
-## النشر على GitHub
+## License
 
-الحزمة تشمل الشيفرة المصدرية والاختبارات والبيانات الافتراضية ورخصة MIT. أنشئ مستودعًا عامًا فارغًا باسم **stable-fps-finder**، ثم ارفع محتويات مجلد المشروع من خلال خيارات GitHub أو باتباع [خطوات GitHub الرسمية لرفع مشروع محلي](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github?platform=windows). يمكنك إرفاق الحزمة بإصدار **v0.1.2** لتنزيلها مباشرة.
+Stable FPS Finder is free and open source under the [MIT License](LICENSE).
+
