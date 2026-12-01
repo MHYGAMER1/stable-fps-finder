@@ -69,3 +69,8 @@ footer { padding-block: 0 18px; }
   .result, .panel, .method { padding: 13px; }
   .hero { margin-top: 18px; }
 }
+
+.capture-controls { margin-top: 12px; }
+.capture-controls input { font: inherit; margin-inline: 4px; padding: 4px 8px; max-width: 100%; }
+#capture-status:empty, #capture-list-status:empty { display: none; }
+#capture-game { max-width: min(65vw, 400px); }

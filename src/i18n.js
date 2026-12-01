@@ -67,5 +67,15 @@ window.StableEnglish = {
   "حد الإطارات الموصى بضبطه": "Recommended FPS cap",
   "سجّل أداء نفس المشهد مرتين بحدّين مختلفين، ويفضّل 30–60 ثانية لكل تجربة. استخدم FrameView أو أي برنامج يصدّر زمن كل إطار بالمللي ثانية في ملف CSV.": "Capture the same scene at two different FPS caps. Aim for 30–60 seconds per run. Use FrameView or any tool that exports per-frame times in milliseconds to CSV.",
   "في FrameView اختر الملف اللي ينتهي بـ _Log.csv. بعد الاستيراد، اكتب حد الفريمات اللي ضبطته لكل تسجيل.": "In FrameView, choose the file ending in _Log.csv. After importing, enter the FPS cap you set for each capture.",
-  "إذا ما عندك تسجيلات، ابدأ بالتجربة الافتراضية.": "If you don’t have any captures yet, try the sample data."
+  "إذا ما عندك تسجيلات، ابدأ بالتجربة الافتراضية.": "If you don’t have any captures yet, try the sample data.",
+  "تسجيل الفريمات": "Record frame times",
+  "شغّل اللعبة واكتب اسم ملفها وحد الفريمات اللي ضبطته. بعد الضغط عندك خمس ثوانٍ ترجع للعبة.": "Launch the game and enter its executable name and the cap you set. After clicking, you have five seconds to switch back to the game.",
+  "اسم ملف اللعبة": "Game executable name",
+  "الحد المضبوط": "FPS cap",
+  "ابدأ التسجيل": "Start recording",
+  "اللعبة المفتوحة": "Open game",
+  "حدّث القائمة بعد تشغيل اللعبة، واخترها وحدد حد الفريمات اللي ضبطته.": "Refresh after launching your game, select it, and enter the FPS cap you set.",
+  "تحديث القائمة": "Refresh list",
+  "اسم ملف اللعبة يدويًا": "Enter executable manually",
+  "سجّل نفس المشهد بحدّين مختلفين للفريمات. الأداة تضيف التسجيل مباشرة للمقارنة، وتقدر تستورد تسجيلات CSV إذا عندك.": "Record the same scene at two different FPS caps. Each run is added directly to the comparison. You can also import existing CSV recordings."
 };

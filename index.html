@@ -3,28 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-  <title>Stable FPS Finder v0.1.2</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Stable FPS Finder v0.2.0 Preview 6</title>
   <link rel="stylesheet" href="src/style.css">
   <script defer src="src/analysis.js"></script>
   <script defer src="src/demo.js"></script>
   <script defer src="src/i18n.js"></script>
   <script defer src="src/app.js"></script>
+  <script defer src="src/capture-ui.js"></script>
 </head>
 <body>
-  <header class="top"><div class="shell masthead" dir="ltr"><span class="wordmark">Stable FPS Finder <small>v0.1.2</small></span><div class="masthead-controls"><span class="credit">by <strong>@MHYGAMER1</strong></span><button id="language" type="button" lang="en">English</button></div></div></header>
+  <header class="top"><div class="shell masthead" dir="ltr"><span class="wordmark">Stable FPS Finder <small>v0.2.0 Preview 6</small></span><div class="masthead-controls"><span class="credit">by <strong>@MHYGAMER1</strong></span><button id="language" type="button" lang="en">English</button></div></div></header>
   <main class="shell">
     <section class="hero" aria-labelledby="hero-heading">
       <div>
         <h1 id="hero-heading"><span data-localize>اعثر على حد الفريمات الأنسب لك</span></h1>
-        <p class="capture-guide"><span data-localize>سجّل أداء نفس المشهد مرتين بحدّين مختلفين، ويفضّل 30–60 ثانية لكل تجربة. استخدم FrameView أو أي برنامج يصدّر زمن كل إطار بالمللي ثانية في ملف CSV.</span></p>
-        <p class="capture-guide"><span data-localize>في FrameView اختر الملف اللي ينتهي بـ _Log.csv. بعد الاستيراد، اكتب حد الفريمات اللي ضبطته لكل تسجيل.</span></p>
+        <p class="capture-guide"><span data-localize>سجّل نفس المشهد بحدّين مختلفين للفريمات. الأداة تضيف التسجيل مباشرة للمقارنة، وتقدر تستورد تسجيلات CSV إذا عندك.</span></p>
       </div>
       <div class="actions">
         <button class="primary" id="import-button" type="button"><span data-localize>استيراد ملفات CSV</span></button>
         <button id="demo" type="button"><span data-localize>تحميل تجربة افتراضية</span></button>
         <input id="files" type="file" accept=".csv,text/csv" multiple hidden>
       </div>
+    </section>
+    <section id="live-capture" class="panel" hidden>
+      <h2><span data-localize>تسجيل الفريمات</span></h2>
+      <p class="hint"><span data-localize>حدّث القائمة بعد تشغيل اللعبة، واخترها وحدد حد الفريمات اللي ضبطته.</span></p>
+      <div class="actions capture-controls">
+        <label><span data-localize>اللعبة المفتوحة</span> <select id="capture-game" disabled></select></label>
+        <button id="capture-refresh" type="button"><span data-localize>تحديث القائمة</span></button>
+      </div>
+      <p id="capture-list-status" class="hint" role="status"></p>
+      <div class="actions capture-controls">
+        <label><span data-localize>اسم ملف اللعبة يدويًا</span> <input id="capture-exe" type="text" dir="ltr" maxlength="124" placeholder="PBZ.exe" autocomplete="off"></label>
+        <label><span data-localize>الحد المضبوط</span> <input id="capture-cap" type="number" min="1" max="1000" step="1" dir="ltr"></label>
+        <button id="capture-start" class="primary" type="button" disabled><span data-localize>ابدأ التسجيل</span></button>
+        <button id="capture-elevated" type="button" hidden></button>
+      </div>
+      <p id="capture-status" class="status" role="status" aria-live="polite"></p>
     </section>
     <p class="status" id="status" role="status" aria-live="polite"><span data-localize>إذا ما عندك تسجيلات، ابدأ بالتجربة الافتراضية.</span></p>
     <ul class="errors" id="errors" role="alert" hidden></ul>

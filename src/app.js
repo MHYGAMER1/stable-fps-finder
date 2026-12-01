@@ -235,7 +235,7 @@
   }
 
   function exportReport() {
-    const report = document.implementation.createHTMLDocument("Stable FPS Finder v0.1.2");
+    const report = document.implementation.createHTMLDocument("Stable FPS Finder v0.2.0 Preview");
     report.documentElement.lang = language;
     report.documentElement.dir = document.documentElement.dir;
     const charset = report.createElement("meta");
@@ -248,7 +248,7 @@
     style.textContent = "body{font:16px/1.6 'Segoe UI',sans-serif;color:#13223a;margin:24px} main{max-width:1080px;margin:auto} table{width:100%;border-collapse:collapse;white-space:nowrap} th,td{padding:6px;border-bottom:1px solid #a6afbd;text-align:start} section{overflow:auto} img{width:100%;height:auto} h3{overflow-wrap:anywhere} figure{margin:10px 0 28px} @media print{figure{break-inside:avoid}}";
     report.head.append(viewport, style);
     const main = element("main");
-    const title = element("h1", "Stable FPS Finder v0.1.2 · by @MHYGAMER1");
+    const title = element("h1", "Stable FPS Finder v0.2.0 Preview · by @MHYGAMER1");
     title.dir = "ltr";
     main.append(title, element("h2", t("حد الإطارات الموصى بضبطه") + " · " + $("result-value").textContent),
       element("p", $("result-detail").textContent), element("h2", t("نتائج التسجيلات")));
@@ -362,4 +362,10 @@
     showErrors(errorMessages);
     render();
   });
+  window.acceptStableCapture = (exe, csv, cap) => {
+    if (runs.length >= MAX_FILES) throw new Error("full");
+    addRun(exe + " · " + new Date().toLocaleTimeString(), csv, cap);
+    selectedId = runs[runs.length - 1].id;
+    render();
+  };
 })();
